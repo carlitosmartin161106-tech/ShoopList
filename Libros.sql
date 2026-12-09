@@ -1,9 +1,8 @@
-﻿
-USE master
-Go
+﻿USE master
+GO
 
-CREATE DATABASE Libros 
-Go
+CREATE DATABASE Libros
+GO
 
 USE Libros
 GO
