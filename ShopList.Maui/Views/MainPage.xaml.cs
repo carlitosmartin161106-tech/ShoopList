@@ -1,4 +1,4 @@
-//  using ShopList.Maui.ViewModels;
+//using ShopList.Maui.ViewModels;
 
 namespace ShopList.Maui.Views;
 
