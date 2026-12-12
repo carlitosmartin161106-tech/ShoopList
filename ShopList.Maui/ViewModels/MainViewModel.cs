@@ -10,39 +10,18 @@ namespace ShopList.Maui.ViewModels
     public partial class MainViewModel : ObservableObject
     {
         [ObservableProperty]
-        //private ObservableCollection<ShopListItem> _items;
-        private ObservableCollection<ShopListItem> _items;
+        private ObservableCollection<ShopListItem> _items = new();
+
         public MainViewModel()
         {
-            //Items = new ObservableCollection<ShopListItem>();
             LoadItems();
         }
 
         private async Task LoadItems()
         {
-            /*   Items.Add(new ShopListItem
-               {
-                   Nombre = "Leche",
-                   Cantidad = 2,
-                   Comprado = false
-               });
-
-               Items.Add(new ShopListItem {
-                   Nombre = "Pan",
-                   Cantidad = 1,
-                   Comprado=true
-               });
-
-
-               Items.Add(new ShopListItem
-               {
-                   Nombre = "Harina",
-                   Cantidad = 3,
-                   Comprado = false
-               });*/
             var allItems = await AppSQLiteDatabase.GetAllAsync();
-            Items = new ObservableCollection<ShopListItem>();
 
+            Items = new ObservableCollection<ShopListItem>(allItems);
         }
 
         [RelayCommand]
@@ -54,7 +33,6 @@ namespace ShopList.Maui.ViewModels
                 {
                     {"Item", item }
                 });
-
         }
 
         [RelayCommand]
@@ -68,14 +46,13 @@ namespace ShopList.Maui.ViewModels
                     {"ParentRefreshAction", RefreshAddedAsync }
                 });
         }
+
         public async Task RefreshAddedAsync(ShopListItem addedItem)
         {
             if (addedItem is not null)
             {
                 Items.Add(addedItem);
             }
-
         }
     }
 }
-//MainViewModel.cs
