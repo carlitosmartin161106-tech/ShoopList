@@ -17,6 +17,7 @@
             <Entry
                 Placeholder="Ejemplo: Manzanas"
                 ClearButtonVisibility="WhileEditing"
+                 Text="{Binding Path=Item.Nombre}"
                 BackgroundColor="Black"/>
             <Label
                 Text="Cantidad:"/>
